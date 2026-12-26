@@ -129,6 +129,13 @@ func NewSTDClient(ctx context.Context, serverAddress string, options option.Outb
 			return nil, E.New("unknown cipher_suite: ", cipherSuite)
 		}
 	}
+	if len(options.CurvePreferences) > 0 {
+		curves, err := ParseCurvePreferences(options.CurvePreferences)
+		if err != nil {
+			return nil, err
+		}
+		tlsConfig.CurvePreferences = curves
+	}
 	var certificate []byte
 	if len(options.Certificate) > 0 {
 		certificate = []byte(strings.Join(options.Certificate, "\n"))

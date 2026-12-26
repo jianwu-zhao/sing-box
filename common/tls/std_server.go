@@ -234,6 +234,13 @@ func NewSTDServer(ctx context.Context, logger log.Logger, options option.Inbound
 			return nil, E.New("unknown cipher_suite: ", cipherSuite)
 		}
 	}
+	if len(options.CurvePreferences) > 0 {
+		curves, err := ParseCurvePreferences(options.CurvePreferences)
+		if err != nil {
+			return nil, err
+		}
+		tlsConfig.CurvePreferences = curves
+	}
 	var certificate []byte
 	var key []byte
 	if acmeService == nil {
